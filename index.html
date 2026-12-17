@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>РемонтПро — платформа ремонта и строительных материалов</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="header">
+  <div class="header-top">
+    <div class="logo" onclick="showScreen('home')">РемонтПро</div>
+    <input type="text" class="search-input" placeholder="Найти мастера или материалы..." />
+    <button class="nav-btn" onclick="showScreen('cart')">🛒 Корзина (<span id="cart-count">3</span>)</button>
+  </div>
+  <nav class="nav-tabs">
+    <button class="nav-btn active" data-screen="home" onclick="showScreen('home')">Главная</button>
+    <button class="nav-btn" data-screen="masters" onclick="showScreen('masters')">Мастера</button>
+    <button class="nav-btn" data-screen="materials" onclick="showScreen('materials')">Материалы</button>
+    <button class="nav-btn" data-screen="client-lk" onclick="showScreen('client-lk')">Заказы (ЛК клиента)</button>
+    <button class="nav-btn" data-screen="master-lk" onclick="showScreen('master-lk')">Профиль (ЛК мастера)</button>
+  </nav>
+</header>
+
+<main class="container">
+
+  <!-- ЭКРАН 1: ГЛАВНАЯ -->
+  <section id="home" class="screen active">
+    <h1>Всё для вашего ремонта</h1>
+    <div class="hero">
+      <h2>Надёжный ремонт начинается здесь</h2>
+      <p>Проверенные мастера. Качественные материалы с расчётом площади.</p>
+      <button class="btn-primary" onclick="showScreen('masters')">Найти мастера</button>
+    </div>
+
+    <h2>С чего начнём?</h2>
+    <div class="grid-4">
+      <div class="card" onclick="showScreen('masters')" style="cursor:pointer"><strong>Дизайн ↗</strong><p class="muted">Проекты интерьеров</p></div>
+      <div class="card" onclick="showScreen('masters')" style="cursor:pointer"><strong>Электрика ↗</strong><p class="muted">Монтаж и замена</p></div>
+      <div class="card" onclick="showScreen('materials')" style="cursor:pointer"><strong>Плитка ↗</strong><p class="muted">Керамогранит и укладка</p></div>
+      <div class="card" onclick="showScreen('masters')" style="cursor:pointer"><strong>Сантехника ↗</strong><p class="muted">Разводка и установка</p></div>
+    </div>
+
+    <h2>Мастера, которым доверяют</h2>
+    <div class="grid-3">
+      <div class="card">
+        <span class="badge">★ 4,9 (128 отзывов)</span>
+        <h3>Александр Смирнов</h3>
+        <p class="muted">Ремонт под ключ · опыт 12 лет</p>
+        <p class="price">от 2 500 ₽/м²</p>
+        <button class="btn-secondary" onclick="showScreen('master-profile')">Открыть профиль</button>
+      </div>
+      <div class="card">
+        <span class="badge">★ 4,9 (96 отзывов)</span>
+        <h3>Дмитрий Волков</h3>
+        <p class="muted">Электрика · опыт 9 лет</p>
+        <p class="price">от 1 200 ₽/точка</p>
+        <button class="btn-secondary" onclick="showScreen('master-profile')">Открыть профиль</button>
+      </div>
+      <div class="card">
+        <span class="badge">★ 5,0 (74 отзыва)</span>
+        <h3>Анна Морозова</h3>
+        <p class="muted">Дизайн интерьера · опыт 7 лет</p>
+        <p class="price">от 1 800 ₽/м²</p>
+        <button class="btn-secondary" onclick="showScreen('master-profile')">Открыть профиль</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 2: КАТАЛОГ МАСТЕРОВ -->
+  <section id="masters" class="screen">
+    <h1>Найдите своего мастера</h1>
+    <div class="catalog-layout">
+      <aside class="card">
+        <h3>Фильтры</h3>
+        <p class="muted" style="margin:10px 0">Специализация:</p>
+        <label><input type="radio" name="spec" value="all" checked onchange="filterMasters()"> Все услуги</label><br/>
+        <label><input type="radio" name="spec" value="key" onchange="filterMasters()"> Ремонт под ключ</label><br/>
+        <label><input type="radio" name="spec" value="elec" onchange="filterMasters()"> Электрика</label><br/>
+        <label><input type="radio" name="spec" value="design" onchange="filterMasters()"> Дизайн интерьера</label>
+      </aside>
+      <div class="grid-3" id="masters-grid"></div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 3: ПРОФИЛЬ МАСТЕРА -->
+  <section id="master-profile" class="screen">
+    <button class="btn-secondary" style="width:auto;margin-bottom:16px" onclick="showScreen('masters')">← Назад в каталог</button>
+    <div class="card">
+      <span class="badge">Документы проверены</span>
+      <h1>Александр Смирнов</h1>
+      <p class="muted">Ремонт под ключ · опыт 12 лет · Москва и область</p>
+      <p style="margin:12px 0">Беру на себя весь ремонт — от черновой отделки до финальных деталей. Работаю по договору, соблюдаю смету и сроки. На каждый этап даю гарантию 2 года.</p>
+      <p class="price">от 2 500 ₽/м²</p>
+      <button class="btn-primary" onclick="alert('Заявка мастеру отправлена!')">Заказать услугу</button>
+      <h2>Портфолио (До / После)</h2>
+      <div class="grid-3">
+        <div class="card"><strong>Ремонт гостиной · 24 м²</strong><p class="muted">Срок: 45 дней · Чистовая отделка</p></div>
+        <div class="card"><strong>Отделка прихожей · 12 м²</strong><p class="muted">Срок: 18 дней · Выравнивание стен</p></div>
+        <div class="card"><strong>Косметический ремонт · 18 м²</strong><p class="muted">Срок: 14 дней · Поклейка обоев</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 4: КАТАЛОГ МАТЕРИАЛОВ -->
+  <section id="materials" class="screen">
+    <h1>Материалы для ваших идей</h1>
+    <div class="grid-4" id="materials-grid"></div>
+  </section>
+
+  <!-- ЭКРАН 5: СТРАНИЦА ТОВАРА -->
+  <section id="product-page" class="screen">
+    <button class="btn-secondary" style="width:auto;margin-bottom:16px" onclick="showScreen('materials')">← К материалам</button>
+    <div class="card">
+      <span class="badge">В наличии</span>
+      <h1>Керамогранит «Бетон» (серый, 60×60 см)</h1>
+      <p class="muted">В упаковке: 1,44 м² · 4 плитки · Толщина 9 мм · Производство: Россия</p>
+      <p class="price">1 890 ₽ / м² (2 721,60 ₽ за упаковку)</p>
+      <div style="margin:14px 0">
+        Количество упаковок:
+        <input type="number" id="pack-input" value="10" min="1" style="width:70px;padding:6px" oninput="calcArea()" />
+        <span class="badge" id="area-output">Покрытие: 14,40 м² · Итого: 27 216 ₽</span>
+      </div>
+      <button class="btn-primary" onclick="addToCart()">Добавить в корзину</button>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 6: КОРЗИНА -->
+  <section id="cart" class="screen">
+    <h1>Корзина</h1>
+    <div class="cart-layout">
+      <div class="card">
+        <p><strong>Керамогранит «Бетон»</strong> — 10 уп. (14,4 м²) — <strong>27 216 ₽</strong></p><hr style="margin:12px 0;border-color:var(--border)"/>
+        <p><strong>Краска «Интерьер»</strong> — 2 шт. (18 л) — <strong>6 980 ₽</strong></p><hr style="margin:12px 0;border-color:var(--border)"/>
+        <p><strong>Ламинат «Дуб Натур»</strong> — 10 уп. (20,4 м²) — <strong>26 316 ₽</strong></p>
+      </div>
+      <div class="card">
+        <h3>Итого</h3>
+        <p class="muted" style="margin-top:8px">Материалы (3 позиции): 60 512 ₽</p>
+        <p class="muted">Доставка: 790 ₽</p>
+        <p class="price">К оплате: 61 302 ₽</p>
+        <button class="btn-primary" style="width:100%" onclick="alert('Заказ успешно оформлен!')">Оформить заказ</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 7: ЛИЧНЫЙ КАБИНЕТ КЛИЕНТА -->
+  <section id="client-lk" class="screen">
+    <h1>Мои заказы</h1>
+    <div class="card" style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between"><strong>Ремонт квартиры под ключ (№ РП-2048)</strong><span>70%</span></div>
+      <div class="progress-wrap"><div class="progress-fill" style="width:70%"></div></div>
+      <p class="muted">Этап: Чистовая отделка · Мастер: Александр Смирнов</p>
+    </div>
+    <div class="card" style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between"><strong>Ремонт ванной комнаты (№ РП-2056)</strong><span>35%</span></div>
+      <div class="progress-wrap"><div class="progress-fill" style="width:35%"></div></div>
+      <p class="muted">Этап: Черновые работы · Мастер: Сергей Петров</p>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between"><strong>Замена электропроводки (№ РП-2061)</strong><span>10%</span></div>
+      <div class="progress-wrap"><div class="progress-fill" style="width:10%"></div></div>
+      <p class="muted">Этап: Подготовка к работам · Мастер: Дмитрий Волков</p>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 8: ЛИЧНЫЙ КАБИНЕТ МАСТЕРА -->
+  <section id="master-lk" class="screen">
+    <h1>Александр, добрый день!</h1>
+    <div class="grid-3" style="margin-bottom:20px">
+      <div class="card"><p class="muted">Заработок за октябрь</p><p class="price">284 500 ₽</p></div>
+      <div class="card"><p class="muted">Проектов в работе</p><p class="price">3 проекта</p></div>
+      <div class="card"><p class="muted">Ваш рейтинг</p><p class="price">4,9 из 5 ★</p></div>
+    </div>
+    <h2>Входящие заявки (3)</h2>
+    <div class="card" style="margin-bottom:12px">
+      <strong>Марина Лебедева — Ремонт двухкомнатной квартиры (64 м²)</strong>
+      <p class="muted">Бюджет: от 320 000 ₽ · ЖК «Символ»</p>
+      <div style="margin-top:10px"><button class="btn-primary" onclick="alert('Заявка принята в работу')">Принять</button></div>
+    </div>
+    <div class="card">
+      <strong>Антон Соколов — Отделка квартиры в новостройке (48 м²)</strong>
+      <p class="muted">Бюджет: от 210 000 ₽ · ЖК «Зиларт»</p>
+      <div style="margin-top:10px"><button class="btn-primary" onclick="alert('Заявка принята в работу')">Принять</button></div>
+    </div>
+  </section>
+
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
